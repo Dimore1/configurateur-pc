@@ -42,7 +42,28 @@ psus = [
     Psu(name="be quiet! Pure Power 850", wattage=850, price=139.0, image_url="https://placehold.co/300x200?text=Pure+Power+850"),
 ]
 
-db.add_all(cpus + motherboards + rams + gpus + cases + psus)
+def add_missing_components(model, components):
+    existing_names = {
+        name
+        for (name,) in db.query(model.name).all()
+    }
+    db.add_all(
+        component
+        for component in components
+        if component.name not in existing_names
+    )
+
+
+for model, components in [
+    (Cpu, cpus),
+    (Motherboard, motherboards),
+    (Ram, rams),
+    (Gpu, gpus),
+    (Case, cases),
+    (Psu, psus),
+]:
+    add_missing_components(model, components)
+
 db.commit()
 db.close()
 
