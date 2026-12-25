@@ -5,7 +5,8 @@ def check_cpu_motherboard(cpu, motherboard):
 
 
 def check_ram_motherboard(ram, motherboard):
-    if ram.type != motherboard.ram_type:
+    supported = motherboard.ram_type.split(",")
+    if ram.type not in supported:
         return False, f"RAM incompatible : la RAM est en {ram.type}, la carte mère attend de la {motherboard.ram_type}"
     return True, None
 
